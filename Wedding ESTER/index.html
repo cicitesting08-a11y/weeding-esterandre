@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ester dan Andre</title>
+
+<style>
+    body, html {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+    }
+
+    /* ========== PAGE 1 (COVER) ========== */
+    #cover {
+        height: 100vh;
+        background-image: url('image2.jpg');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        padding: 80px 20px;
+    }
+
+    .cover-text {
+        margin-top: 10px;
+        transform: translateY(-80px);
+        color: white;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .cover-text h1 {
+        font-size: 30px;
+        margin: 10px 0;
+        font-weight: 600;
+    }
+
+    #cover button {
+        margin-bottom: 30px;
+        padding: 12px 26px;
+        background: #9e3434cc;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    /* ========== PAGE 2 MAIN CONTENT ========== */
+    #mainPage {
+        display: none;
+        background: #fafafa;
+    }
+
+    /* Music Button */
+    #musicBtn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 99;
+        background: white;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Slideshow */
+    .slideshow-container {
+        max-width: 100%;
+        position: relative;
+    }
+
+    .slide {
+        display: none;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 80vh;
+        object-fit: cover;
+    }
+
+    /* SECTION */
+    section {
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    /* ========== BOTTOM MENU ========== */
+    .menu {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background: white;
+        display: flex;
+        justify-content: space-around;
+        padding: 12px 0;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+        z-index: 999;
+    }
+
+    .menu a {
+        text-align: center;
+        font-size: 13px;
+        text-decoration: none;
+        color: black;
+    }
+
+    .menu a:hover {
+        color: #9e3434;
+    }
+
+    .menu-icon {
+        width: 26px;
+        height: 26px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    /* Mempelai image */
+    .mempelai-img {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ========================= PAGE 1 ========================= -->
+<section id="cover">
+    <div class="cover-text">
+        <h3>The Wedding of</h3>
+        <h1>Ester & Andre</h1>
+        <p>16 Januari 2026</p>
+    </div>
+
+    <button onclick="openInvitation()">Buka Undangan</button>
+</section>
+
+
+<!-- ========================= PAGE 2 ========================= -->
+<div id="mainPage">
+
+    <!-- Music -->
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="musicBtn" onclick="toggleMusic()">🎵</div>
+
+    <!-- HOME -->
+    <section id="home">
+        <div class="slideshow-container">
+            <div class="slide"><img src="image1.jpg"></div>
+            <div class="slide"><img src="image2.jpg"></div>
+            <div class="slide"><img src="image3.jpg"></div>
+        </div>
+    </section>
+
+    <!-- MEMPELAI -->
+    <section id="mempelai">
+        <h2>Mempelai</h2>
+
+        <div>
+            <img src="ester.jpg" class="mempelai-img">
+            <h3>Ester</h3>
+            <p>Putri dari<br><b>P.Manurung & T.Silitonga</b></p>
+        </div>
+
+        <br>
+
+        <div>
+            <img src="andre.jpg" class="mempelai-img">
+            <h3>Andre</h3>
+            <p>Putra dari<br><b>Ls. D. Siadari, S.Pd & Y.Gultom</b></p>
+        </div>
+    </section>
+
+    <!-- ACARA -->
+    <section id="acara">
+        <h2>Jadwal Acara</h2>
+
+        <p><b>Martupol</b><br>
+        03 Januari 2026<br>
+        GKPI Siantar Barat</p>
+
+        <p><b>Pemberkatan</b><br>
+        16 Januari 2026<br>
+        Lokasi Gereja (isi sesuai nanti)</p>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <p>Swipe foto tersedia di halaman home.</p>
+    </section>
+
+    <!-- GIFT -->
+    <section id="gift">
+        <h2>Gift</h2>
+        <p>Terima kasih untuk perhatian & kasih sayang Anda.</p>
+        <p>Bank BCA<br>
+        <b>1234567890</b><br>
+        a.n. Dummy Name</p>
+    </section>
+
+    <!-- MENU -->
+    <div class="menu">
+        <a href="#home">
+            <img src="image1.jpg" class="menu-icon"><br>Home
+        </a>
+
+        <a href="#mempelai">💍<br>Mempelai</a>
+        <a href="#acara">📅<br>Acara</a>
+        <a href="#home">🖼️<br>Gallery</a>
+        <a href="#gift">🎁<br>Gift</a>
+    </div>
+
+</div>
+
+<script>
+/* PAGE SWITCH */
+function openInvitation() {
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+
+    const music = document.getElementById("bgMusic");
+    music.play().catch(() => {});
+    startSlide();
+}
+
+/* MUSIC CONTROL */
+let isPlaying = true;
+function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+    if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+    } else {
+        music.play();
+        isPlaying = true;
+    }
+}
+
+/* SLIDESHOW */
+let slideIndex = 0;
+function startSlide() {
+    let slides = document.getElementsByClassName("slide");
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) slideIndex = 1;
+    slides[slideIndex - 1].style.display = "block";
+    setTimeout(startSlide, 3000);
+}
+</script>
+
+</body>
+</html>
